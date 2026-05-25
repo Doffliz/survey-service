@@ -1,0 +1,103 @@
+2026-05-21 19:39:29,851 | INFO | Application started
+2026-05-21 19:39:31,072 | INFO | Application started
+2026-05-21 19:39:35,843 | INFO | Request: GET /
+2026-05-21 19:39:58,850 | INFO | Request: GET /
+2026-05-21 19:44:40,231 | INFO | Application started
+2026-05-21 19:44:48,067 | INFO | Application started
+2026-05-21 19:45:00,053 | INFO | Request: GET /
+2026-05-21 19:45:00,061 | INFO | Response: 200 | Time: 0.0075s
+2026-05-21 19:45:00,120 | INFO | Request: GET /favicon.ico
+2026-05-21 19:45:00,122 | WARNING | 404 page opened
+2026-05-21 19:45:00,128 | INFO | Response: 404 | Time: 0.0076s
+2026-05-21 19:45:01,838 | INFO | Request: GET /login
+2026-05-21 19:45:01,848 | INFO | Response: 200 | Time: 0.0101s
+2026-05-21 19:45:16,558 | INFO | Request: POST /login
+2026-05-21 19:45:16,562 | WARNING | Failed login attempt
+2026-05-21 19:45:16,563 | INFO | Response: 200 | Time: 0.0049s
+2026-05-21 19:45:20,845 | INFO | Request: POST /login
+2026-05-21 19:45:20,848 | WARNING | Failed login attempt
+2026-05-21 19:45:20,848 | INFO | Response: 200 | Time: 0.0023s
+2026-05-21 19:45:21,802 | INFO | Request: POST /login
+2026-05-21 19:45:21,803 | WARNING | Failed login attempt
+2026-05-21 19:45:21,803 | INFO | Response: 200 | Time: 0.0012s
+2026-05-21 19:45:24,452 | INFO | Request: POST /login
+2026-05-21 19:45:24,452 | WARNING | Failed login attempt
+2026-05-21 19:45:24,453 | INFO | Response: 200 | Time: 0.0025s
+2026-05-21 20:35:47,712 | INFO | Application started
+2026-05-21 20:35:54,914 | INFO | Request: GET /
+2026-05-21 20:35:54,929 | INFO | Response: 200 | Time: 0.0145s
+2026-05-21 20:35:59,821 | INFO | Request: GET /login
+2026-05-21 20:35:59,834 | INFO | Response: 200 | Time: 0.0126s
+2026-05-21 20:36:07,508 | INFO | Request: POST /login
+2026-05-21 20:36:07,511 | WARNING | Failed login attempt
+2026-05-21 20:36:07,512 | INFO | Response: 200 | Time: 0.0042s
+2026-05-21 20:37:00,999 | INFO | Request: POST /login
+2026-05-21 20:37:01,000 | INFO | Admin logged in
+2026-05-21 20:37:01,001 | INFO | Response: 302 | Time: 0.0021s
+2026-05-21 20:37:01,011 | INFO | Request: GET /admin
+2026-05-21 20:37:01,023 | INFO | Response: 200 | Time: 0.012s
+2026-05-21 20:37:08,267 | INFO | Request: GET /create-survey
+2026-05-21 20:37:08,278 | INFO | Response: 200 | Time: 0.011s
+2026-05-21 20:38:10,174 | INFO | Request: GET /create-survey
+2026-05-21 20:38:10,175 | INFO | Response: 200 | Time: 0.001s
+2026-05-21 20:38:14,767 | INFO | Request: GET /create-survey
+2026-05-21 20:38:14,769 | INFO | Response: 200 | Time: 0.002s
+2026-05-21 20:38:19,407 | INFO | Request: GET /create-survey
+2026-05-21 20:38:19,408 | INFO | Response: 200 | Time: 0.0011s
+2026-05-21 20:38:27,045 | INFO | Request: GET /
+2026-05-21 20:38:27,046 | INFO | Response: 200 | Time: 0.001s
+2026-05-21 20:38:29,786 | INFO | Request: GET /login
+2026-05-21 20:38:29,788 | INFO | Response: 200 | Time: 0.0022s
+2026-05-21 20:38:31,308 | INFO | Request: POST /login
+2026-05-21 20:38:31,309 | INFO | Admin logged in
+2026-05-21 20:38:31,311 | INFO | Response: 302 | Time: 0.0022s
+2026-05-21 20:38:31,314 | INFO | Request: GET /admin
+2026-05-21 20:38:31,315 | INFO | Response: 200 | Time: 0.0s
+2026-05-21 20:41:42,065 | INFO | GET /
+2026-05-21 20:41:42,097 | INFO | Status: 200 | 0.0334s
+2026-05-21 20:41:47,411 | INFO | GET /login
+2026-05-21 20:41:47,421 | INFO | Status: 200 | 0.0102s
+2026-05-21 20:41:48,581 | INFO | POST /login
+2026-05-21 20:41:48,584 | INFO | Admin logged in
+2026-05-21 20:41:48,584 | INFO | Status: 302 | 0.0033s
+2026-05-21 20:41:48,589 | INFO | GET /admin
+2026-05-21 20:41:48,602 | INFO | Status: 200 | 0.0124s
+2026-05-21 20:41:51,084 | INFO | GET /create-survey
+2026-05-21 20:41:51,095 | INFO | Status: 200 | 0.0111s
+2026-05-21 20:42:14,786 | INFO | POST /create-survey
+2026-05-21 20:42:14,805 | INFO | Survey created:  акой пароль безопаснее
+2026-05-21 20:42:14,805 | INFO | Status: 302 | 0.0187s
+2026-05-21 20:42:14,809 | INFO | GET /admin
+2026-05-21 20:42:14,811 | INFO | Status: 200 | 0.0022s
+2026-05-21 20:42:17,561 | INFO | GET /statistics/1
+2026-05-21 20:42:17,580 | INFO | Status: 200 | 0.0191s
+2026-05-21 20:42:22,643 | INFO | GET /logout
+2026-05-21 20:42:22,644 | INFO | Status: 302 | 0.001s
+2026-05-21 20:42:22,648 | INFO | GET /
+2026-05-21 20:42:22,650 | INFO | Status: 200 | 0.0014s
+2026-05-21 20:42:23,565 | INFO | GET /survey/96ffa096
+2026-05-21 20:42:23,581 | INFO | Status: 200 | 0.0162s
+2026-05-21 20:42:33,421 | INFO | GET /login
+2026-05-21 20:42:33,422 | INFO | Status: 200 | 0.001s
+2026-05-21 20:42:34,509 | INFO | POST /login
+2026-05-21 20:42:34,510 | INFO | Admin logged in
+2026-05-21 20:42:34,510 | INFO | Status: 302 | 0.001s
+2026-05-21 20:42:34,515 | INFO | GET /admin
+2026-05-21 20:42:34,516 | INFO | Status: 200 | 0.001s
+2026-05-21 20:42:36,248 | INFO | GET /create-survey
+2026-05-21 20:42:36,250 | INFO | Status: 200 | 0.002s
+2026-05-21 20:42:56,873 | INFO | POST /create-survey
+2026-05-21 20:42:56,885 | INFO | Survey created: какой пароль безопаснее
+2026-05-21 20:42:56,885 | INFO | Status: 302 | 0.0121s
+2026-05-21 20:42:56,889 | INFO | GET /admin
+2026-05-21 20:42:56,890 | INFO | Status: 200 | 0.001s
+2026-05-21 20:42:59,429 | INFO | GET /logout
+2026-05-21 20:42:59,430 | INFO | Status: 302 | 0.0011s
+2026-05-21 20:42:59,434 | INFO | GET /
+2026-05-21 20:42:59,436 | INFO | Status: 200 | 0.0021s
+2026-05-21 20:43:00,927 | INFO | GET /survey/0e4c021d
+2026-05-21 20:43:00,931 | INFO | Status: 200 | 0.004s
+2026-05-21 20:43:03,397 | INFO | GET /survey/96ffa096
+2026-05-21 20:43:03,400 | INFO | Status: 200 | 0.0031s
+2026-05-21 20:43:05,454 | INFO | GET /survey/96ffa096
+2026-05-21 20:43:05,457 | INFO | Status: 200 | 0.003s

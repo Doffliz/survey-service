@@ -1,163 +1,214 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+{% extends "base.html" %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <title>Create Survey</title>
+<div class="form-container">
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <h1 class="page-title">
+        Create Survey
+    </h1>
 
-</head>
-<body class="bg-light">
+    <p class="subtitle">
+        Create a new survey for users
+    </p>
 
-<div class="container mt-5">
+    <form method="POST">
 
-    <div class="card shadow p-4">
+        <input
+            type="text"
+            name="title"
+            placeholder="Survey title"
+            required
+        >
 
-        <h1 class="mb-4">
-            Create Survey
-        </h1>
+        <textarea
+            name="description"
+            placeholder="Survey description"
+            required
+        ></textarea>
 
-        <form method="POST">
+        <hr style="margin: 30px 0;">
 
-            <div class="mb-3">
+        <div id="questions-container">
 
-                <label>
-                    Survey Title
-                </label>
+            <div class="question-block">
 
-                <input
-                    type="text"
-                    name="title"
-                    class="form-control"
-                    required
-                >
-
-            </div>
-
-            <div class="mb-3">
-
-                <label>
-                    Question
-                </label>
+                <h3 style="margin-bottom: 15px;">
+                    Question 1
+                </h3>
 
                 <input
                     type="text"
-                    name="question"
-                    class="form-control"
+                    name="question_text[]"
+                    placeholder="Enter question"
                     required
                 >
-
-            </div>
-
-            <div class="mb-3">
-
-                <label>
-                    Question Type
-                </label>
 
                 <select
-                    name="question_type"
-                    id="question_type"
-                    class="form-select"
-                    onchange="toggleOptions()"
+                    name="question_type[]"
+                    style="
+                        width:100%;
+                        margin-top:15px;
+                        margin-bottom:20px;
+                        padding:15px;
+                        border-radius:12px;
+                        background:#0f172a;
+                        color:white;
+                        border:1px solid #3b82f6;
+                    "
                 >
 
-                    <option value="text">
-                        Text
-                    </option>
-
                     <option value="radio">
-                        One Answer
+                        One choice
                     </option>
 
                     <option value="checkbox">
-                        Multiple Answers
+                        Multiple choice
+                    </option>
+
+                    <option value="text">
+                        Text answer
                     </option>
 
                 </select>
 
+               <div class="options-container">
+
+    <input
+        type="text"
+        name="option_0[]"
+        placeholder="Option 1"
+    >
+
+    <input
+        type="text"
+        name="option_0[]"
+        placeholder="Option 2"
+    >
+
+    <input
+        type="text"
+        name="option_0[]"
+        placeholder="Option 3 (optional)"
+    >
+
+    <input
+        type="text"
+        name="option_0[]"
+        placeholder="Option 4 (optional)"
+    >
+
+</div>
+
+                </div>
+
             </div>
 
-            <div
-                id="options-box"
-                style="display:none;"
+        </div>
+
+        <div style="display:flex; gap:15px;">
+
+            <button
+                type="button"
+                class="btn secondary-btn"
+                onclick="addQuestion()"
             >
-
-                <label>
-                    Options
-                </label>
-
-                <input
-                    type="text"
-                    name="options"
-                    class="form-control mb-2"
-                    placeholder="Option 1"
-                >
-
-                <input
-                    type="text"
-                    name="options"
-                    class="form-control mb-2"
-                    placeholder="Option 2"
-                >
-
-                <input
-                    type="text"
-                    name="options"
-                    class="form-control mb-2"
-                    placeholder="Option 3"
-                >
-
-            </div>
+                Add Question
+            </button>
 
             <button
                 type="submit"
-                class="btn btn-success mt-3"
+                class="btn"
             >
-                Create
+                Create Survey
             </button>
 
-        </form>
+        </div>
 
-    </div>
+    </form>
 
 </div>
 
 <script>
 
-function toggleOptions() {
+let questionIndex = 1;
 
-    let type = document.getElementById(
-        "question_type"
-    ).value
+function addQuestion() {
 
-    let box = document.getElementById(
-        "options-box"
-    )
+    const container = document.getElementById(
+        "questions-container"
+    );
 
-    if (
-        type === "radio"
-        ||
-        type === "checkbox"
-    ) {
+    const block = document.createElement("div");
 
-        box.style.display = "block"
+    block.style.marginTop = "30px";
 
-    }
+    block.innerHTML = `
 
-    else {
+        <hr style="margin:30px 0;">
 
-        box.style.display = "none"
+        <h3 style="margin-bottom:15px;">
+            Question ${questionIndex + 1}
+        </h3>
 
-    }
+        <input
+            type="text"
+            name="question_text[]"
+            placeholder="Enter question"
+            required
+        >
+
+        <select
+            name="question_type[]"
+            style="
+                width:100%;
+                margin-top:15px;
+                margin-bottom:20px;
+                padding:15px;
+                border-radius:12px;
+                background:#0f172a;
+                color:white;
+                border:1px solid #3b82f6;
+            "
+        >
+
+            <option value="radio">
+                One choice
+            </option>
+
+            <option value="checkbox">
+                Multiple choice
+            </option>
+
+            <option value="text">
+                Text answer
+            </option>
+
+        </select>
+
+        <div class="options-container">
+
+            <input
+                type="text"
+                name="option_${questionIndex}[]"
+                placeholder="Option 1"
+            >
+
+            <input
+                type="text"
+                name="option_${questionIndex}[]"
+                placeholder="Option 2"
+            >
+
+        </div>
+
+    `;
+
+    container.appendChild(block);
+
+    questionIndex++;
 }
 
 </script>
 
-</body>
-</html>
+{% endblock %}

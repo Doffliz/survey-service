@@ -1,68 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+{% extends "base.html" %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<h1 class="page-title">
+    Statistics Dashboard
+</h1>
 
-    <title>Statistics</title>
+<p class="subtitle">
+    Survey analytics and voting results
+</p>
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
+<a href="/" class="btn home-btn">
+    Home
+</a>
 
-</head>
-<body>
+{% for question, stats in statistics.items() %}
 
-<div class="container">
+<div class="card">
 
-    <div class="top-bar">
+    <h2>{{ question }}</h2>
 
-        <h1>Statistics</h1>
+    <table class="stats-table">
 
-        <a href="/" class="home-button">
-            Home
-        </a>
+        <thead>
+            <tr>
+                <th>Answer</th>
+                <th>Votes</th>
+                <th>Progress</th>
+                <th>Percent</th>
+            </tr>
+        </thead>
 
-    </div>
+        <tbody>
 
-    {% for item in data %}
+        {% for item in stats %}
 
-        <div class="question-block">
+            <tr>
 
-            <h2>
-                {{ item.question.text }}
-            </h2>
+                <td class="answer-name">
+                    {{ item.answer }}
+                </td>
 
-            {% if item.answers %}
+                <td>
+                    {{ item.count }}
+                </td>
 
-                <ul>
+                <td class="progress-cell">
 
-                    {% for answer in item.answers %}
+                    <div class="progress-container">
 
-                        <li>
-                            {{ answer.answer_text }}
-                        </li>
+                        {% if item.percent >= 80 %}
+                            <div class="progress-bar progress-80"></div>
 
-                    {% endfor %}
+                        {% elif item.percent >= 60 %}
+                            <div class="progress-bar progress-60"></div>
 
-                </ul>
+                        {% elif item.percent >= 40 %}
+                            <div class="progress-bar progress-40"></div>
 
-            {% else %}
+                        {% elif item.percent >= 20 %}
+                            <div class="progress-bar progress-20"></div>
 
-                <p>
-                    No answers yet
-                </p>
+                        {% else %}
+                            <div class="progress-bar progress-10"></div>
+                        {% endif %}
 
-            {% endif %}
+                    </div>
 
-        </div>
+                </td>
 
-    {% endfor %}
+                <td class="percent">
+                    {{ item.percent }}%
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
 
 </div>
 
-</body>
-</html>
+{% endfor %}
+
+{% endblock %}

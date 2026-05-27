@@ -1,9 +1,10 @@
-from flask import Flask
-from flask import render_template
-from flask import request
-from flask import redirect
-from flask import url_for
-from flask import session
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    session
+)
 
 from extensions import db
 
@@ -11,38 +12,43 @@ from models.survey import Survey
 from models.question import Question
 from models.option import Option
 from models.answer import Answer
-from models.user import User
+
+from services.statistics_service import (
+    get_statistics
+)
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = "super_secret_key"
+# =========================
+# CONFIG
+# =========================
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///survey.db"
+app.secret_key = "super_secret_key"
 
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config[
+    "SQLALCHEMY_DATABASE_URI"
+] = "sqlite:///survey.db"
+
+app.config[
+    "SQLALCHEMY_TRACK_MODIFICATIONS"
+] = False
+
+# =========================
+# INIT DATABASE
+# =========================
 
 db.init_app(app)
 
-
 with app.app_context():
+
+    # ТИМЧАСОВО ОЧИЩАЄМО
+    
 
     db.create_all()
 
-    admin = User.query.filter_by(
-        username="admin"
-    ).first()
-
-    if not admin:
-
-        admin_user = User(
-            username="admin",
-            password="admin123"
-        )
-
-        db.session.add(admin_user)
-
-        db.session.commit()
-
+# =========================
+# HOME
+# =========================
 
 @app.route("/")
 def index():
@@ -54,57 +60,77 @@ def index():
         surveys=surveys
     )
 
+# =========================
+# LOGIN
+# =========================
 
-@app.route("/login", methods=["GET", "POST"])
+@app.route(
+    "/login",
+    methods=["GET", "POST"]
+)
 def login():
+
+    print("LOGIN PAGE OPENED")
 
     if request.method == "POST":
 
-        username = request.form.get("username")
+        print("POST REQUEST")
 
-        password = request.form.get("password")
+        username = request.form.get(
+            "username"
+        )
 
-        user = User.query.filter_by(
-            username=username,
-            password=password
-        ).first()
+        password = request.form.get(
+            "password"
+        )
 
-        if user:
+        print(username)
+        print(password)
+
+        if (
+            username == "admin"
+            and
+            password == "admin123"
+        ):
+
+            print("LOGIN SUCCESS")
 
             session["admin"] = True
 
-            return redirect(
-                url_for("admin")
-            )
+            return redirect("/admin")
+
+        print("LOGIN FAILED")
 
         return render_template(
             "login.html",
-            error="Wrong username or password"
+            error="Wrong login or password"
         )
 
     return render_template(
         "login.html"
     )
 
+# =========================
+# LOGOUT
+# =========================
 
 @app.route("/logout")
 def logout():
 
     session.clear()
 
-    return redirect(
-        url_for("index")
-    )
+    return redirect("/")
 
+# =========================
+# ADMIN PANEL
+# =========================
 
 @app.route("/admin")
 def admin():
 
     if not session.get("admin"):
 
-        return redirect(
-            url_for("login")
-        )
+        return redirect("/login")
 
     surveys = Survey.query.all()
 
@@ -113,51 +139,66 @@ def admin():
         surveys=surveys
     )
 
+# =========================
+# CREATE SURVEY
+# =========================
 
-@app.route("/create-survey", methods=["GET", "POST"])
+@app.route(
+    "/create-survey",
+    methods=["GET", "POST"]
+)
 def create_survey():
 
     if not session.get("admin"):
 
-        return redirect(
-            url_for("login")
-        )
+        return redirect("/login")
 
     if request.method == "POST":
 
-        title = request.form.get("title")
+        title = request.form.get(
+            "title"
+        )
 
-        question_text = request.form.get("question")
-
-        question_type = request.form.get("question_type")
+        description = request.form.get(
+            "description"
+        )
 
         survey = Survey(
-            title=title
+            title=title,
+            description=description
         )
 
         db.session.add(survey)
 
         db.session.commit()
 
-        question = Question(
-            survey_id=survey.id,
-            text=question_text,
-            question_type=question_type
+        question_texts = request.form.getlist(
+            "question_text[]"
         )
 
-        db.session.add(question)
+        question_types = request.form.getlist(
+            "question_type[]"
+        )
 
-        db.session.commit()
+        for i in range(len(question_texts)):
 
-        if question_type != "text":
+            question = Question(
+                survey_id=survey.id,
+                text=question_texts[i],
+                question_type=question_types[i]
+            )
+
+            db.session.add(question)
+
+            db.session.commit()
 
             options = request.form.getlist(
-                "options"
+                f"option_{i}[]"
             )
 
             for option_text in options:
 
-                if option_text.strip() != "":
+                if option_text.strip():
 
                     option = Option(
                         question_id=question.id,
@@ -166,65 +207,20 @@ def create_survey():
 
                     db.session.add(option)
 
-            db.session.commit()
+        db.session.commit()
 
-        return redirect(
-            url_for("admin")
-        )
+        return redirect("/admin")
 
     return render_template(
         "create_survey.html"
     )
 
+# =========================
+# OPEN SURVEY
+# =========================
 
-@app.route("/edit-survey/<int:survey_id>", methods=["GET", "POST"])
-def edit_survey(survey_id):
-
-    if not session.get("admin"):
-
-        return redirect(
-            url_for("login")
-        )
-
-    survey = Survey.query.get_or_404(
-        survey_id
-    )
-
-    question = Question.query.filter_by(
-        survey_id=survey.id
-    ).first()
-
-    if request.method == "POST":
-
-        survey.title = request.form.get(
-            "title"
-        )
-
-        question.text = request.form.get(
-            "question"
-        )
-
-        db.session.commit()
-
-        return redirect(
-            url_for("admin")
-        )
-
-    return render_template(
-        "edit_survey.html",
-        survey=survey,
-        question=question
-    )
-
-
-@app.route("/delete-survey/<int:survey_id>")
-def delete_survey(survey_id):
-
-    if not session.get("admin"):
-
-        return redirect(
-            url_for("login")
-        )
+@app.route("/survey/<int:survey_id>")
+def survey(survey_id):
 
     survey = Survey.query.get_or_404(
         survey_id
@@ -236,59 +232,9 @@ def delete_survey(survey_id):
 
     for question in questions:
 
-        Answer.query.filter_by(
+        question.options = Option.query.filter_by(
             question_id=question.id
-        ).delete()
-
-        Option.query.filter_by(
-            question_id=question.id
-        ).delete()
-
-        db.session.delete(question)
-
-    db.session.delete(survey)
-
-    db.session.commit()
-
-    return redirect(
-        url_for("admin")
-    )
-
-
-@app.route("/survey/<int:survey_id>", methods=["GET", "POST"])
-def survey_page(survey_id):
-
-    survey = Survey.query.get_or_404(
-        survey_id
-    )
-
-    questions = Question.query.filter_by(
-        survey_id=survey.id
-    ).all()
-
-    if request.method == "POST":
-
-        for question in questions:
-
-            answer_value = request.form.get(
-                f"question_{question.id}"
-            )
-
-            if answer_value:
-
-                answer = Answer(
-                    survey_id=survey.id,
-                    question_id=question.id,
-                    answer_text=answer_value
-                )
-
-                db.session.add(answer)
-
-        db.session.commit()
-
-        return redirect(
-            url_for("success")
-        )
+        ).all()
 
     return render_template(
         "survey.html",
@@ -296,9 +242,81 @@ def survey_page(survey_id):
         questions=questions
     )
 
+# =========================
+# SUBMIT SURVEY
+# =========================
+
+# =========================
+# SUBMIT SURVEY
+# =========================
+
+@app.route(
+    "/submit/<int:survey_id>",
+    methods=["POST"]
+)
+def submit(survey_id):
+
+    questions = Question.query.filter_by(
+        survey_id=survey_id
+    ).all()
+
+    for question in questions:
+
+        selected_option = request.form.get(
+            f"question_{question.id}"
+        )
+
+        if selected_option:
+
+            answer = Answer(
+                survey_id=survey_id,
+                question_id=question.id,
+                answer_text=selected_option
+            )
+
+            db.session.add(answer)
+
+    db.session.commit()
+
+    return redirect("/")
+
+# =========================
+# STATISTICS
+# =========================
 
 @app.route("/statistics/<int:survey_id>")
 def statistics(survey_id):
+
+    if not session.get("admin"):
+
+        return redirect("/login")
+
+    statistics_data = get_statistics(
+        survey_id
+    )
+
+    return render_template(
+        "statistics.html",
+        statistics=statistics_data
+    )
+
+# =========================
+# EDIT SURVEY
+# =========================
+
+# =========================
+# EDIT SURVEY
+# =========================
+
+@app.route(
+    "/edit/<int:survey_id>",
+    methods=["GET", "POST"]
+)
+def edit_survey(survey_id):
+
+    if not session.get("admin"):
+
+        return redirect("/login")
 
     survey = Survey.query.get_or_404(
         survey_id
@@ -308,49 +326,92 @@ def statistics(survey_id):
         survey_id=survey.id
     ).all()
 
-    data = []
-
     for question in questions:
 
-        answers = Answer.query.filter_by(
+        question.options = Option.query.filter_by(
             question_id=question.id
         ).all()
 
-        data.append({
-            "question": question,
-            "answers": answers
-        })
+    if request.method == "POST":
+
+        survey.title = request.form.get(
+            "title"
+        )
+
+        survey.description = request.form.get(
+            "description"
+        )
+
+        for question in questions:
+
+            question.text = request.form.get(
+                f"question_{question.id}"
+            )
+
+            options = Option.query.filter_by(
+                question_id=question.id
+            ).all()
+
+            for option in options:
+
+                option.text = request.form.get(
+                    f"option_{option.id}"
+                )
+
+        db.session.commit()
+
+        return redirect("/admin")
 
     return render_template(
-        "statistics.html",
+        "edit_survey.html",
         survey=survey,
-        data=data
+        questions=questions
     )
 
+# =========================
+# DELETE SURVEY
+# =========================
 
-@app.route("/success")
-def success():
+@app.route("/delete/<int:survey_id>")
+def delete_survey(survey_id):
 
-    return render_template(
-        "success.html"
+    if not session.get("admin"):
+
+        return redirect("/login")
+
+    survey = Survey.query.get_or_404(
+        survey_id
     )
 
+    questions = Question.query.filter_by(
+        survey_id=survey.id
+    ).all()
 
-@app.errorhandler(404)
-def not_found(error):
+    for question in questions:
 
-    return render_template(
-        "404.html"
-    ), 404
+        Option.query.filter_by(
+            question_id=question.id
+        ).delete()
 
+        Answer.query.filter_by(
+            question_id=question.id
+        ).delete()
 
-@app.errorhandler(500)
-def server_error(error):
+    Question.query.filter_by(
+        survey_id=survey.id
+    ).delete()
 
-    return render_template(
-        "500.html"
-    ), 500
+    Survey.query.filter_by(
+        id=survey.id
+    ).delete()
 
+    db.session.commit()
+
+    return redirect("/admin")
+
+# =========================
+# RUN
+# =========================
 
 if __name__ == "__main__":
 

@@ -13,9 +13,7 @@ class Survey(db.Model):
         nullable=False
     )
 
-    questions = db.relationship(
-        "Question",
-        backref="survey",
-        lazy=True,
-        cascade="all, delete-orphan"
+    description = db.Column(
+        db.Text,
+        nullable=True
     )

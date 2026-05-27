@@ -1,112 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+{% extends "base.html" %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <title>{{ survey.title }}</title>
+<div class="survey-container">
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <h1 class="page-title">
+        {{ survey.title }}
+    </h1>
 
-</head>
-<body class="bg-light">
+    <p class="subtitle">
+        {{ survey.description }}
+    </p>
 
-<div class="container mt-5">
+    <form action="/submit/{{ survey.id }}" method="POST">
 
-    <div class="card shadow p-5">
+        {% for question in questions %}
 
-        <h1 class="mb-5">
-            {{ survey.title }}
-        </h1>
+            <div class="card">
 
-        <form method="POST">
+                <h2 class="question-title">
+                    {{ question.text }}
+                </h2>
 
-            {% for question in questions %}
+                <div class="options">
 
-                <div class="mb-5">
+                    {% for option in question.options %}
 
-                    <h4 class="mb-3">
-                        {{ question.text }}
-                    </h4>
+                        <label class="option-label">
 
-                    {% if question.question_type == "text" %}
+                            <input
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="{{ option.text }}"
+                                required
+                            >
 
-                        <input
-                            type="text"
-                            name="question_{{ question.id }}"
-                            class="form-control"
-                        >
+                            <span>
+                                {{ option.text }}
+                            </span>
 
-                    {% elif question.question_type == "radio" %}
+                        </label>
 
-                        {% for option in question.options %}
-
-                            <div class="form-check">
-
-                                <input
-                                    class="form-check-input"
-                                    type="radio"
-                                    name="question_{{ question.id }}"
-                                    value="{{ option.text }}"
-                                >
-
-                                <label class="form-check-label">
-                                    {{ option.text }}
-                                </label>
-
-                            </div>
-
-                        {% endfor %}
-
-                    {% elif question.question_type == "checkbox" %}
-
-                        {% for option in question.options %}
-
-                            <div class="form-check">
-
-                                <input
-                                    class="form-check-input"
-                                    type="checkbox"
-                                    name="question_{{ question.id }}"
-                                    value="{{ option.text }}"
-                                >
-
-                                <label class="form-check-label">
-                                    {{ option.text }}
-                                </label>
-
-                            </div>
-
-                        {% endfor %}
-
-                    {% endif %}
+                    {% endfor %}
 
                 </div>
 
-            {% endfor %}
+            </div>
 
-            <button
-                type="submit"
-                class="btn btn-dark"
-            >
-                Submit
-            </button>
+        {% endfor %}
 
-            <a
-                href="/"
-                class="btn btn-secondary"
-            >
-                Home
-            </a>
+        <button type="submit" class="btn">
+            Submit Survey
+        </button>
 
-        </form>
-
-    </div>
+    </form>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

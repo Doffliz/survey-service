@@ -15,18 +15,11 @@ class Question(db.Model):
     )
 
     text = db.Column(
-        db.String(500),
+        db.Text,
         nullable=False
     )
 
     question_type = db.Column(
         db.String(50),
         nullable=False
-    )
-
-    options = db.relationship(
-        "Option",
-        backref="question",
-        lazy=True,
-        cascade="all, delete-orphan"
     )
